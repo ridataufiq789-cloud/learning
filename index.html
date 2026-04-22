@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart English | Elite English Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="diamond-bg"></div>
+    <div class="diamond-overlay"></div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-card">
+            <h1>Smart English</h1>
+            <p>Welcome to the Elite Academy. Please enter your name to begin your professional journey.</p>
+            <div class="input-group">
+                <input type="text" id="user-name" class="input-fancy" placeholder="Type your name here..." value="">
+            </div>
+            <button class="btn-elite" onclick="startApp()">Enter Academy <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Academy Interface -->
+    <div id="main-content" style="display: none;">
+        <nav>
+            <a href="#" class="logo">SMART <span>ENGLISH</span></a>
+            <div class="nav-links">
+                <a href="#home">Dashboard</a>
+                <a href="#classes">Classes</a>
+                <a href="#pronunciation">Vocal Labs</a>
+                <a href="#tests">Tests</a>
+            </div>
+            <div class="user-badge" id="display-name">Student</div>
+        </nav>
+
+        <!-- Dashboard -->
+        <section id="home">
+            <div class="title-pro">
+                <h2 id="welcome-title">Master English Academy</h2>
+                <p>Sophisticated training for professional communication.</p>
+            </div>
+            <div style="text-align: center;">
+                <img src="hero.png" alt="Academy Library" style="max-width: 100%; border-radius: 3rem; box-shadow: var(--shadow-elite); border: 1px solid var(--glass-border);">
+            </div>
+        </section>
+
+        <!-- Classes / Curriculum -->
+        <section id="classes">
+            <div class="title-pro">
+                <h2>Program Curriculum</h2>
+                <p>Select a class to dive into detailed bilingual lessons.</p>
+            </div>
+            <div class="elite-grid">
+                <div class="elite-card" onclick="openLesson(1)">
+                    <div class="card-icon"><i class="fas fa-spell-check"></i></div>
+                    <h3>Class 1</h3>
+                    <p>Articles (A, An, The)</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(2)">
+                    <div class="card-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Class 2</h3>
+                    <p>All 12 Tenses Hub</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(3)">
+                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Class 3</h3>
+                    <p>Vocabulary Mastery</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(4)">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Class 4</h3>
+                    <p>Daily Conversations</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(5)">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Class 5</h3>
+                    <p>2-Word Sentences</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(6)">
+                    <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                    <h3>Class 6</h3>
+                    <p>Grammar Essentials</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(7)">
+                    <div class="card-icon"><i class="fas fa-headphones-simple"></i></div>
+                    <h3>Class 7</h3>
+                    <p>Listening Lab</p>
+                </div>
+                <div class="elite-card" onclick="openLesson(8)">
+                    <div class="card-icon"><i class="fas fa-microphone-lines"></i></div>
+                    <h3>Class 8</h3>
+                    <p>Speaking Pro</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vocal Labs -->
+        <section id="pronunciation">
+            <div class="title-pro">
+                <h2>Vocal Precision Lab</h2>
+                <p>Listen and master professional articulation.</p>
+            </div>
+            <div class="elite-card" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <div class="card-icon" id="pronounce-word" style="font-size: 4rem; font-weight: 800; color: var(--primary);">Academy</div>
+                <p id="practice-status" style="margin-bottom: 2rem; color: var(--text-muted);">Master the cadence of professional English.</p>
+                <div style="display: flex; justify-content: center; gap: 2rem;">
+                    <button class="btn-elite" onclick="listenToWord()" style="padding: 1rem 2rem;"><i class="fas fa-volume-up"></i> Listen</button>
+                    <button class="btn-elite" onclick="speakWord()" style="background: var(--secondary); padding: 1rem 2rem;"><i class="fas fa-microphone"></i> Speak</button>
+                    <button class="btn-elite" onclick="nextWord()" style="background: var(--dark-bg); border: 1px solid var(--glass-border); padding: 1rem 2rem;"><i class="fas fa-forward"></i> Next</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tests -->
+        <section id="tests">
+            <div class="title-pro">
+                <h2>Assessments</h2>
+                <p>Validate your knowledge through elite examinations.</p>
+            </div>
+            <div id="quiz-container" class="elite-card" style="max-width: 800px; margin: 0 auto;">
+                <div id="quiz-question" style="font-size: 1.8rem; font-weight: 700; margin-bottom: 2rem;">Ready for your evaluation?</div>
+                <div id="quiz-options" style="display: grid; gap: 1.2rem;">
+                    <button class="btn-elite" onclick="startQuiz()">Begin Assessment</button>
+                </div>
+                <button id="next-quiz-btn" class="btn-elite" style="margin-top: 2rem; display: none;" onclick="loadNextQuiz()">Next Challenge</button>
+            </div>
+        </section>
+
+        <!-- Lesson Viewer -->
+        <div id="lesson-viewer">
+            <button class="btn-close" onclick="closeLesson()">&times;</button>
+            <div class="lesson-content" id="lesson-body">
+                <!-- Dynamically Injected -->
+            </div>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="elite-progress">
+            <span style="font-weight: 700; color: var(--primary);">Academy Progress</span>
+            <div class="bar-wrapper">
+                <div class="bar-fill" id="progress-bar"></div>
+            </div>
+            <span id="progress-text">0%</span>
+            <button id="download-cert" class="btn-elite" style="padding: 0.8rem 1.5rem; font-size: 1rem; display: none;" onclick="downloadCertificate()">
+                Graduation Certificate
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

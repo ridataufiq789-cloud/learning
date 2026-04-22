@@ -1,0 +1,430 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #6366f1; /* Indigo */
+    --primary-glow: rgba(99, 102, 241, 0.5);
+    --secondary: #f43f5e; /* Rose */
+    --accent: #10b981; /* Emerald */
+    --gold: #eab308;
+    --dark-bg: #0f172a; /* Slate 900 */
+    --card-bg: rgba(30, 41, 59, 0.7); /* Slate 800 with alpha */
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc; /* Slate 50 */
+    --text-muted: #94a3b8; /* Slate 400 */
+    --white: #ffffff;
+    --shadow-elite: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    --diamond-color: rgba(255, 255, 255, 0.02);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Elite Diamond Background */
+.diamond-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at top right, #1e1b4b, var(--dark-bg));
+}
+
+.diamond-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        linear-gradient(135deg, var(--diamond-color) 25%, transparent 25%), 
+        linear-gradient(225deg, var(--diamond-color) 25%, transparent 25%), 
+        linear-gradient(45deg, var(--diamond-color) 25%, transparent 25%), 
+        linear-gradient(315deg, var(--diamond-color) 25%, transparent 25%);
+    background-position: 25px 0, 25px 0, 0 0, 0 0;
+    background-size: 50px 50px;
+    opacity: 0.5;
+}
+
+/* Welcome Screen - Pro Level */
+#welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('hero.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#welcome-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.welcome-card {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(20px);
+    padding: 4rem;
+    border-radius: 2.5rem;
+    box-shadow: var(--shadow-elite);
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    border: 1px solid var(--glass-border);
+}
+
+.welcome-card h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(to right, var(--white), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.welcome-card p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+.input-fancy {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--glass-border);
+    padding: 1.2rem 2rem;
+    border-radius: 1.5rem;
+    color: var(--white);
+    font-size: 1.3rem;
+    width: 100%;
+    margin-bottom: 2rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-fancy:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.btn-elite {
+    background: linear-gradient(45deg, var(--primary), #818cf8);
+    color: white;
+    padding: 1.2rem 4rem;
+    border-radius: 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.btn-elite:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.5);
+}
+
+/* Navigation - Elite */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--white);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.user-badge {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid var(--primary);
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Sections & Grid */
+section {
+    padding: 8rem 10%;
+}
+
+.title-pro {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.title-pro h2 {
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+}
+
+.title-pro p {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+}
+
+.elite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.elite-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 2rem;
+    border: 1px solid var(--glass-border);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.elite-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.elite-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transition: transform 0.5s;
+}
+
+.elite-card:hover::before {
+    transform: scaleX(1);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--white), var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.elite-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+}
+
+/* Lesson Viewer Modal */
+#lesson-viewer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    z-index: 2000;
+    display: none;
+    overflow-y: auto;
+    padding: 5% 10%;
+    animation: fadeIn 0.4s;
+}
+
+.lesson-content {
+    background: var(--dark-bg);
+    border: 1px solid var(--glass-border);
+    padding: 4rem;
+    border-radius: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-elite);
+}
+
+.btn-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.btn-close:hover {
+    color: var(--secondary);
+}
+
+/* Typography for Lessons */
+.lesson-h { font-size: 2.5rem; margin-bottom: 2rem; color: var(--gold); }
+.lesson-sub { font-size: 1.5rem; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 1.2rem; }
+.urdu-text { font-family: 'Outfit', sans-serif; direction: rtl; font-size: 1.8rem; color: #cbd5e1; margin: 1.2rem 0; line-height: 2.2; }
+.example-box { background: rgba(255, 255, 255, 0.03); padding: 2rem; border-radius: 1.2rem; margin: 1.5rem 0; border: 1px dashed var(--glass-border); transition: all 0.3s; }
+.example-box:hover { background: rgba(255, 255, 255, 0.06); transform: scale(1.01); }
+
+/* Grid for Vocabulary V2 */
+.vocab-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 1.5rem; 
+    margin: 2rem 0; 
+}
+.vocab-card { 
+    background: rgba(255, 255, 255, 0.05); 
+    padding: 1.5rem; 
+    border-radius: 1rem; 
+    text-align: center; 
+    border: 1px solid var(--glass-border); 
+}
+.vocab-card b { display: block; font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary); }
+.vocab-card span { font-size: 1.4rem; color: var(--text-muted); }
+
+/* Topic Chips */
+.topic-container { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.topic-chip { 
+    background: rgba(99, 102, 241, 0.1); 
+    padding: 0.5rem 1.2rem; 
+    border-radius: 2rem; 
+    font-size: 0.9rem; 
+    color: var(--primary); 
+    border: 1px solid var(--primary); 
+}
+
+/* Startup Academy Tables */
+.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+.vocab-table th, .vocab-table td {
+    padding: 1.2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--glass-border);
+}
+.vocab-table th {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    font-weight: 700;
+}
+.vocab-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+.vocab-table td:first-child {
+    font-weight: 600;
+    color: var(--gold);
+}
+.vocab-table td:last-child {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+}
+
+/* Simplified Hero for Beginner Level */
+#home { padding: 4rem 1rem; }
+.title-pro h2 { font-size: 3rem; margin-bottom: 1rem; }
+
+.elite-progress {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    background: rgba(30, 41, 59, 0.9);
+    padding: 1.2rem 2rem;
+    border-radius: 3rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 1000;
+}
+
+.bar-wrapper { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0%; transition: width 0.8s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .elite-progress { width: 90%; }
+    .title-pro h2 { font-size: 2.5rem; }
+    .lesson-content { padding: 2rem; }
+}
